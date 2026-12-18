@@ -1,0 +1,185 @@
+/* VILANA Lounge · motion for the static demo. Loaded after the original layout. */
+:root {
+  --settle: cubic-bezier(.2,.68,.22,1);
+  --dissolve: cubic-bezier(.38,0,.2,1);
+  --champagne: #efd4a7;
+}
+.site-header {
+  background: linear-gradient(180deg,#0b0b0de0, #0b0b0d7d 55%, transparent);
+}
+.site-header.is-compact {
+  background-color: rgb(12 13 13 / .91);
+  backdrop-filter: blur(12px);
+}
+.site-header .logo, .is-home .site-header .logo { animation: none }
+.logo { container-type:inline-size }
+.logo .logo-subtitle {
+  width:100%;
+  text-align:center;
+  white-space:nowrap;
+  font-size:10.5px;
+  font-size:8.45cqi;
+  letter-spacing:.127em;
+  /* The 336px wordmark has 8px of clear space left and 4px right.
+     Compensate for that difference, the trailing spacing and L/S side bearings. */
+  text-indent:calc(1.19% + .148em);
+  -webkit-text-size-adjust:none;
+  text-size-adjust:none;
+}
+.hero::before {
+  background: linear-gradient(to top,#0a0b0ced,rgba(8,10,9,.68) 34%,#080b0b09 77%),
+              radial-gradient(ellipse at 12% 54%,#080c0aa8,transparent 76%);
+}
+.hero > picture { pointer-events:none; animation:none }
+.hero > picture img { object-position: 55% 50% }
+.hero .hero-light, [data-tone]::before, [data-sheen]::after { display:none; animation:none }
+.hero h1 { text-shadow:0 3px 28px #08050188 }
+.hero h1 .italic { color:var(--champagne) }
+.hero .btn:not(.btn-gold) { background-color:rgb(10 13 13 / .38) }
+.is-home .hero .wrap:last-child { align-items:center; padding-bottom:clamp(54px,6.6vh,80px) }
+.is-home .hero { touch-action:pan-y pinch-zoom }
+.hero[data-parallax] > picture img, [data-drift] img, [data-depth], [data-closeup] img,
+.show-date, .show-title, .show-media img, .scroll-hint .wick::after { animation:none }
+.scroll-hint .wick { width:1px; height:36px; background:#efd4a74a }
+.scroll-hint .wick::after { translate:0; height:58%; background:var(--champagne) }
+.scroll-hint { color:var(--champagne) }
+.show-media img, .show-item a:hover .show-media img, a:hover .frame img,
+button.frame:hover img, .event-row:hover .frame img { scale:1 }
+.event-row:hover h2, .occasion:hover h3, .menu nav a:hover { translate:none }
+.menu, .menu[open] { clip-path:none; opacity:1 }
+.menu[open] nav a { animation:none }
+html:has(dialog[open]) { overflow:hidden }
+html { scrollbar-gutter:stable }
+.event-hero > picture { view-transition-name:none }
+@media (min-width:64rem) {
+  .hero::before {
+    background: linear-gradient(90deg,#090b0bcc,#0a0c0b70 46%,transparent 86%),
+                linear-gradient(to top,#080a09d6,transparent 32%),
+                radial-gradient(ellipse at 40% 49%,#080a0992,transparent 60%);
+  }
+  .hero h1 { font-size:clamp(74px,7.3vw,120px) }
+  .hero .line { padding-right:.08em }
+}
+
+/* Fixed slots keep the arrows still while the frame number and title change. */
+.scenes { display:flex; gap:10px; align-items:center; color:#fff9ef }
+.scene-title {
+  display:grid; align-items:center; grid-template-columns:2ch 92px 4.1em;
+  gap:15px; font:italic 500 26px/1.1 var(--font-serif);
+}
+.scene-title b {
+  font:600 12px var(--font-sans); font-variant-numeric:tabular-nums;
+  letter-spacing:.08em; color:var(--champagne);
+}
+.scene-title i { height:1px; background:#ffedd15c }
+.scene-title i::before {
+  content:""; display:block; height:1px; width:33.3333%; background:#ffe3b5;
+  transform:translateX(var(--scene-offset,0%));
+}
+.scenes button {
+  display:grid; place-items:center; border-radius:50%; width:46px; height:46px;
+  border:1px solid #fff4dc59; background:#10121066; color:#fff6e8;
+}
+.scenes svg { width:21px; fill:none; stroke:currentColor; stroke-width:1.35 }
+.scenes button:first-of-type svg { rotate:180deg }
+.scenes button:focus-visible { color:#111; background:var(--champagne) }
+@media (max-width:639px) {
+  .is-home .hero .wrap.flex-1 { padding-top:116px; padding-bottom:32px }
+  .hero h1 { font-size:clamp(34px,11.6vw,68px); line-height:1 }
+  .hero .line { overflow-clip-margin:.18em }
+  .hero .hero-late-2 { display:grid; grid-template-columns:1fr 1fr; gap:9px }
+  .hero .btn { padding-inline:5px; gap:4px; font-size:clamp(12px,3.3vw,15px); justify-content:center }
+  .hero .btn svg { display:none }
+  .hero .scroll-hint { font-size:0; gap:0; min-width:38px; justify-content:center }
+  .hero .scroll-hint .wick { height:30px }
+  .scenes { gap:8px }
+  .scenes button { width:44px; height:44px }
+  .scene-title { font-size:22px; grid-template-columns:2ch 12vw 3.8em; gap:10px }
+  .is-home [data-reveal="cascade"]:has(> [data-depth]) {
+    display:flex; overflow-x:auto; scroll-snap-type:x mandatory;
+    scrollbar-width:thin; scrollbar-color:#c6a77766 transparent; padding-bottom:14px;
+  }
+  .is-home [data-reveal="cascade"] > :is(.frame,[data-depth]) {
+    flex:0 0 83%; height:108vw; scroll-snap-align:start;
+  }
+}
+@media (max-width:380px) {
+  main .grid:has(.occasion) h2 { font-size:clamp(28px,9vw,34px); overflow-wrap:anywhere }
+  .site-header .wrap { gap:6px }
+  .site-header .logo { width:108px }
+  .scene-title { gap:7px; grid-template-columns:2ch 10vw 3.65em; font-size:20px }
+  .is-home .hero .wrap.flex-1 { padding-top:94px; padding-bottom:20px }
+  .is-home .hero .lead { font-size:1rem }
+  .is-home .hero p.mark { font-size:10px; letter-spacing:.12em; gap:9px }
+  .scene-title { grid-template-columns: 2ch 9vw 3.65em }
+}
+@media (max-height:660px) {
+  .is-home .hero .wrap.flex-1 { padding-block:96px 24px }
+  .is-home .hero h1 { font-size:min(10.9vw,66px) }
+  .is-home .hero .hero-late { margin-top:14px }
+}
+@media (hover:hover) and (pointer:fine) {
+  .scenes button:hover { color:var(--champagne); border-color:currentColor; background:#0e0e0e96 }
+  .scenes button:hover svg { transform:translateX(2px) }
+  .show-item a:hover .show-media img, a:hover .frame img, button.frame:hover img,
+  .event-row:hover .frame img { scale:1.025 }
+  .btn:hover svg, .link:hover svg { translate:3px 0 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .site-header { transition:background-color .28s, padding .35s var(--settle) }
+  .btn, .icon-btn { transition:background-size .28s var(--settle),color .2s,border-color .25s }
+  .frame img { transition:scale .78s var(--settle) }
+  .scenes button { transition:background-color .28s,border-color .28s,color .28s }
+  .scenes svg, .btn svg, .link svg { transition:transform .32s var(--settle), translate .32s var(--settle) }
+  .scene-title i::before { transition:transform .62s var(--dissolve) }
+
+  /* One camera move per photograph. The picture never goes dark between scenes. */
+  .hero > picture { transform-origin:65% 48%; animation:vl-camera 3.6s cubic-bezier(.17,.55,.3,1) both }
+  .hero > picture[data-pending] { opacity:0; animation:none }
+  .hero > picture[data-scene] { animation-duration:2.6s }
+  .hero.is-offstage > picture { animation-play-state:paused }
+  .line > span, .line:nth-child(2) > span { animation:vl-title .78s var(--settle) backwards }
+  .line:nth-child(2) > span { animation-delay:95ms }
+  .hero .line > span { animation-duration:.94s; animation-delay:70ms }
+  .hero .line:nth-child(2) > span { animation-delay:185ms }
+  .hero .mark.hero-late { animation:vl-fade .58s ease-out backwards }
+  .hero .mark.hero-late > :first-child { animation:vl-line .75s var(--settle) backwards; transform-origin:left }
+  .hero .lead.hero-late, .hero-late { animation:vl-lift .68s var(--settle) .24s backwards }
+  .hero .hero-late-2 { animation:vl-lift .68s var(--settle) .31s backwards }
+  .hero .hero-late-2 > :is(:first-child,:nth-child(2)) { animation:none }
+  .hero .wrap:last-child:not(.flex-1) { animation:vl-fade .62s ease-out .36s backwards }
+  .hero :is(.wrap:last-child,.hero-late-2):focus-within { opacity:1 !important; transform:none !important }
+  .scroll-hint { animation:none }
+  .scroll-hint .wick::after { animation:vl-wick 1.15s var(--settle) .42s backwards }
+  .scroll-hint:hover .wick::after { transform:translateY(68%); transition:transform .4s var(--settle) }
+
+  /* Content stays readable without JS. Only items actually entering the viewport animate. */
+  .vl-in[data-split], .vl-in[data-reveal="list"] { animation:vl-lift .66s var(--settle) backwards }
+  .vl-in[data-reveal="rule"] { animation:vl-line .84s var(--settle) backwards; transform-origin:left }
+  .vl-in > picture { animation:vl-photo 1.15s var(--settle) var(--delay,0ms) backwards }
+  .vl-in:focus-within, .vl-in:focus-within > picture { opacity:1 !important; transform:none !important }
+  .menu { opacity:0; transition:opacity .22s ease-out, display .22s allow-discrete, overlay .22s allow-discrete }
+  .menu[open] { opacity:1; transition-duration:.3s }
+  @starting-style { .menu[open] { opacity:0; clip-path:none } }
+  .menu[open] nav a { animation:vl-lift .41s var(--settle) calc(38ms + var(--i)*23ms) backwards }
+  .menu[open] nav a:focus-visible { opacity:1 !important; transform:none !important }
+  .lightbox-track figure { transition:opacity .42s var(--dissolve), visibility 0s .42s }
+  .lightbox-track figure.is-active { transition-delay:0s }
+  .lightbox[open] .is-active figcaption { animation:vl-lift .45s var(--settle) backwards }
+  ::view-transition-old(root) { animation:none; mix-blend-mode:normal }
+  ::view-transition-new(root), html:active-view-transition-type(back)::view-transition-new(root) {
+    animation:vl-fade .32s var(--dissolve) both; mix-blend-mode:normal;
+  }
+  ::view-transition-group(header) { animation-duration:.32s; animation-timing-function:var(--settle) }
+}
+@keyframes vl-title { from { opacity:0; transform:translateY(.36em) } }
+@keyframes vl-lift { from { opacity:0; transform:translateY(12px) } }
+@keyframes vl-camera { from { transform:scale(1) } to { transform:scale(1.032) } }
+@keyframes vl-photo { from { opacity:.15; transform:scale(1.048) } }
+@keyframes vl-fade { from { opacity:0 } }
+@keyframes vl-line { from { transform:scaleX(0) } }
+@keyframes vl-wick { from { transform:translateY(-100%) } }
+@media (prefers-reduced-motion:reduce) {
+  .scenes button:hover svg, .btn:hover svg, .link:hover svg { translate:none; transform:none }
+  :is(a,button):hover .frame img, button.frame:hover img, .show-item a:hover .show-media img { scale:1 }
+}
